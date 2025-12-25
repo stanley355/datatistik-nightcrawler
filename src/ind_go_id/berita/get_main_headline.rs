@@ -14,13 +14,10 @@ pub struct GetMainHeadline {
 }
 
 impl GetMainHeadline {
-    pub async fn new() -> Result<DetailData, reqwest::Error> {
-        let expectation = format!("{} must be set", IND_GO_ID_API_URL);
-        let url = std::env::var(IND_GO_ID_API_URL).expect(&expectation);
-
-        let path = "/berita/get-main-headline/";
+    pub async fn new(url: &str) -> Result<DetailData, reqwest::Error> {
+        let path = "/api/berita/get-main-headline/";
         match Endpoint::new(url, path).get::<Self>().await {
-            Ok(response) => match DetailData::new(&response.results.content_permalink).await {
+            Ok(response) => match DetailData::new(url, &response.results.content_permalink).await {
                 Ok(detail_data) => Ok(detail_data),
                 Err(err) => Err(err),
             },

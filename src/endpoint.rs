@@ -5,7 +5,7 @@ pub struct Endpoint {
 }
 
 impl Endpoint {
-    pub fn new(url: String, path: &str) -> Self {
+    pub fn new(url: &str, path: &str) -> Self {
         Self {
             url: format!("{}{}", url, path),
         }
@@ -18,11 +18,15 @@ impl Endpoint {
     }
 
     pub async fn get<T: DeserializeOwned>(self) -> Result<T, reqwest::Error> {
+        println!("Requesting {}", self.url);
         match reqwest::get(&self.url).await {
-            Ok(response) => match response.json().await {
-                Ok(data) => Ok(data),
-                Err(err) => Err(err),
-            },
+            Ok(response) => {
+                println!("Transforming {}", self.url);
+                match response.json().await {
+                    Ok(data) => Ok(data),
+                    Err(err) => Err(err),
+                }
+            }
             Err(err) => Err(err),
         }
     }
