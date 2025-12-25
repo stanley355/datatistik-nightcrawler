@@ -7,6 +7,7 @@ use super::website_category::WebsiteCategory;
 use crate::schema;
 use crate::websites::new_website::NewWebsite;
 
+#[allow(unused)]
 #[derive(Debug, Queryable, Selectable)]
 #[diesel(table_name = crate::schema::websites)]
 #[diesel(check_for_backend(diesel::pg::Pg))]
@@ -14,9 +15,9 @@ pub struct Website {
     id: uuid::Uuid,
     created_at: chrono::NaiveDateTime,
     updated_at: chrono::NaiveDateTime,
-    code: String,
+    pub code: String,
     category: WebsiteCategory,
-    url: String,
+    pub url: String,
     name: String,
     description: Option<String>,
 }
@@ -26,6 +27,10 @@ impl Website {
         schema::websites::table
             .filter(schema::websites::dsl::code.eq(code))
             .get_result(connection)
+    }
+
+    pub fn find_all(connection: &mut PgConnection) -> QueryResult<Vec<Website>> {
+        schema::websites::table.get_results(connection)
     }
 
     pub fn create(connection: &mut PgConnection, new_website: &NewWebsite) -> QueryResult<Website> {

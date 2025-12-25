@@ -18,7 +18,7 @@ pub(crate) struct DetailData {
 
 impl DetailData {
     pub(super) async fn new(url: &str, permalink: &str) -> Result<Self, reqwest::Error> {
-        let path = format!("/berita/detail-data/{}", permalink);
+        let path = format!("/api/berita/detail-data/{}", permalink);
         Endpoint::new(url, &path).get().await
     }
 }

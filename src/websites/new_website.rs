@@ -5,7 +5,7 @@ use diesel::Insertable;
 
 #[derive(Insertable)]
 #[diesel(table_name = websites)]
-pub(super) struct NewWebsite {
+pub(crate) struct NewWebsite {
     pub code: String,
     category: WebsiteCategory,
     url: String,
