@@ -1,7 +1,11 @@
 mod crawler;
+mod db;
+mod schema;
+mod seed;
+mod websites;
 
 fn main() {
     dotenvy::dotenv().ok();
 
-    println!("Hello, world!");
+    seed::Seed::seed_websites();
 }
