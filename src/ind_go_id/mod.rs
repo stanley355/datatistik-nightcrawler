@@ -1,4 +1,4 @@
-mod get_main_headline;
+mod berita;
 mod model;
 
 pub use model::IndGoId;

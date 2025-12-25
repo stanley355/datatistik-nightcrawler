@@ -1,4 +1,4 @@
-use super::get_main_headline::GetMainHeadline;
+use super::berita::GetMainHeadline;
 
 pub struct IndGoId;
 
