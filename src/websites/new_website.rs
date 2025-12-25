@@ -1,4 +1,6 @@
-use crate::{schema::websites, websites::website_category::WebsiteCategory};
+use crate::{
+    envs::IND_GO_ID_API_URL, schema::websites, websites::website_category::WebsiteCategory,
+};
 use diesel::Insertable;
 
 #[derive(Insertable)]
@@ -31,11 +33,12 @@ impl NewWebsite {
     pub(super) fn prepare_seeds() -> Vec<Self> {
         let mut seeds = Vec::new();
 
-        let indo_gov_url = std::env::var("INDO_GOV_API_URL").expect("INDO_GOV_API_URL must be set");
+        let expectation = format!("{} must be set", IND_GO_ID_API_URL);
+        let indo_url = std::env::var(IND_GO_ID_API_URL).expect(&expectation);
         seeds.push(Self::new(
             "IND_GO_ID".to_string(),
             WebsiteCategory::Government,
-            indo_gov_url,
+            indo_url,
             "INDONESIA GO ID".to_string(),
             "https://indonesia.go.id".to_string(),
         ));

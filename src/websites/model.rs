@@ -40,11 +40,11 @@ impl Website {
 
         for seed in seeds {
             match Self::find(connection, &seed.code) {
-                Ok(previous) => println!("Skipped creating website with code {}", previous.code),
+                Ok(previous) => dbg!("Skipped creating website with code {}", previous.code),
                 Err(_) => match Self::create(connection, &seed) {
-                    Ok(created) => println!("Created new website with code {}", created.code),
+                    Ok(created) => dbg!("Created new website with code {}", created.code),
                     Err(_) => {
-                        println!("Error creating website with code {}:", seed.code.clone())
+                        dbg!("Error creating website with code {}:", seed.code.clone())
                     }
                 },
             };

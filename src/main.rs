@@ -1,11 +1,15 @@
-mod crawler;
 mod db;
+mod endpoint;
+mod envs;
+mod ind_go_id;
 mod schema;
 mod seed;
 mod websites;
 
-fn main() {
+#[tokio::main]
+async fn main() {
     dotenvy::dotenv().ok();
 
-    seed::Seed::seed_websites();
+    ind_go_id::IndGoId::crawl().await
+    // seed::Seed::run();
 }
