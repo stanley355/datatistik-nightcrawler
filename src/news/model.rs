@@ -1,8 +1,9 @@
 use diesel::{
     BoolExpressionMethods, ExpressionMethods, PgConnection, QueryDsl, QueryResult, Queryable,
-    RunQueryDsl, Selectable,
+    RunQueryDsl, Selectable, SelectableHelper,
 };
 
+use crate::news::NewNews;
 use crate::schema;
 use crate::websites::WebsiteCategory;
 
@@ -17,7 +18,7 @@ pub struct News {
     updated_at: chrono::NaiveDateTime,
     published_at: Option<chrono::NaiveDateTime>,
     image_url: Option<String>,
-    title: String,
+    pub title: String,
     content: String,
 }
 
@@ -36,10 +37,27 @@ impl News {
             .get_result(connection)
     }
 
-    // pub fn create(connection: &mut PgConnection, new_website: &NewWebsite) -> QueryResult<Website> {
-    //     diesel::insert_into(crate::schema::websites::table)
-    //         .values(new_website)
-    //         .returning(Website::as_returning())
-    //         .get_result(connection)
-    // }
+    fn create(connection: &mut PgConnection, new_news: &NewNews) -> QueryResult<News> {
+        diesel::insert_into(crate::schema::news::table)
+            .values(new_news)
+            .returning(News::as_returning())
+            .get_result(connection)
+    }
+
+    fn update(connection: &mut PgConnection, new_news: &NewNews) -> QueryResult<News> {
+        diesel::update(crate::schema::news::table)
+            .set(new_news)
+            .returning(News::as_returning())
+            .get_result(connection)
+    }
+
+    pub fn create_or_update(
+        connection: &mut PgConnection,
+        new_news: &NewNews,
+    ) -> QueryResult<News> {
+        match Self::find(connection, &new_news.website_code, &new_news.title) {
+            Ok(_) => Self::update(connection, new_news),
+            Err(_) => Self::create(connection, new_news),
+        }
+    }
 }

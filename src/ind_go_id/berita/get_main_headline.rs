@@ -1,6 +1,5 @@
 use super::detail_data::DetailData;
 use crate::endpoint::Endpoint;
-use crate::envs::IND_GO_ID_API_URL;
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]

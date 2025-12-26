@@ -16,7 +16,7 @@ pub struct Website {
     created_at: chrono::NaiveDateTime,
     updated_at: chrono::NaiveDateTime,
     pub code: String,
-    category: WebsiteCategory,
+    pub category: WebsiteCategory,
     pub url: String,
     name: String,
     description: Option<String>,
