@@ -1,8 +1,8 @@
 use diesel::PgConnection;
 
-use crate::{news::News, websites::WebsiteCategory};
+use crate::{ind_go_id::berita::GetAllHeadlinePublic, news::News, websites::WebsiteCategory};
 
-use super::berita::{DetailData, GetMainHeadline};
+use super::berita::GetMainHeadline;
 
 pub struct IndGoId;
 
@@ -13,7 +13,7 @@ impl IndGoId {
         url: &str,
         category: &WebsiteCategory,
     ) {
-        match GetMainHeadline::new(url).await {
+        match GetMainHeadline::crawl(url).await {
             Ok(headline_detail) => {
                 match News::create_or_update(
                     connection,
@@ -23,6 +23,19 @@ impl IndGoId {
                     Err(err) => eprintln!("Error: {}", err),
                 }
             }
+            Err(err) => eprintln!("Error: {}", err),
+        }
+
+        match GetAllHeadlinePublic::crawl(url, website_code, category).await {
+            Ok(details) => details
+                .into_iter()
+                .map(
+                    |new_news| match News::create_or_update(connection, &new_news) {
+                        Ok(news) => println!("Saved news: {}", &news.title),
+                        Err(err) => eprintln!("Error: {}", err),
+                    },
+                )
+                .collect(),
             Err(err) => eprintln!("Error: {}", err),
         }
     }

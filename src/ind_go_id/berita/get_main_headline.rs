@@ -13,7 +13,7 @@ pub struct GetMainHeadline {
 }
 
 impl GetMainHeadline {
-    pub async fn new(url: &str) -> Result<DetailData, reqwest::Error> {
+    pub async fn crawl(url: &str) -> Result<DetailData, reqwest::Error> {
         let path = "/api/berita/get-main-headline/";
         match Endpoint::new(url, path).get::<Self>().await {
             Ok(response) => match DetailData::new(url, &response.results.content_permalink).await {

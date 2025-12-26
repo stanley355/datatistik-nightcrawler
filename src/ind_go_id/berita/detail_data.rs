@@ -8,7 +8,7 @@ pub struct ContentMedia {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct DetailData {
+pub(crate) struct DetailData {
     post_title: String,
     post_content: String,
     created_date: String,
@@ -27,10 +27,10 @@ impl DetailData {
         let created_at = NaiveDateTime::parse_from_str(&self.created_date, "%Y-%m-%dT%H:%M:%SZ")
             .expect("Fail to parse created_date");
         let updated_at = NaiveDateTime::parse_from_str(&self.last_edit, "%Y-%m-%dT%H:%M:%SZ")
-            .expect("Fail to parse created_date");
+            .expect("Fail to parse last_edit");
         let published_at =
             NaiveDateTime::parse_from_str(&self.published_date, "%Y-%m-%dT%H:%M:%SZ")
-                .expect("Fail to parse created_date");
+                .expect("Fail to parse published_date");
         let image_url = format!("{}/{}", url, self.content_media.content_media_file);
         NewNews::new(
             code,
