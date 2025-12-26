@@ -45,8 +45,12 @@ impl News {
             .get_result(connection)
     }
 
-    fn update(connection: &mut PgConnection, new_news: &NewNews) -> QueryResult<News> {
-        diesel::update(crate::schema::news::table)
+    fn update(
+        connection: &mut PgConnection,
+        id: &uuid::Uuid,
+        new_news: &NewNews,
+    ) -> QueryResult<News> {
+        diesel::update(crate::schema::news::table.filter(schema::news::dsl::id.eq(id)))
             .set(new_news)
             .returning(News::as_returning())
             .get_result(connection)
@@ -57,7 +61,7 @@ impl News {
         new_news: &NewNews,
     ) -> QueryResult<News> {
         match Self::find(connection, &new_news.website_code, &new_news.title) {
-            Ok(_) => Self::update(connection, new_news),
+            Ok(old_news) => Self::update(connection, &old_news.id, new_news),
             Err(_) => Self::create(connection, new_news),
         }
     }

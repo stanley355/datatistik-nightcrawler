@@ -1,4 +1,3 @@
-use super::detail_data::DetailData;
 use crate::{endpoint::Endpoint, news::NewNews, websites::WebsiteCategory};
 use chrono::NaiveDateTime;
 use serde::{Deserialize, Serialize};
