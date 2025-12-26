@@ -18,6 +18,7 @@ pub struct NewNews {
     content: String,
     seo_title: Option<String>,
     seo_description: Option<String>,
+    is_headline: bool,
 }
 
 impl NewNews {
@@ -33,6 +34,7 @@ impl NewNews {
         slug: &str,
         seo_title: Option<String>,
         seo_description: Option<String>,
+        is_headline: bool,
     ) -> Self {
         Self {
             website_code: website_code.to_string(),
@@ -46,6 +48,7 @@ impl NewNews {
             slug: slug.to_string(),
             seo_title,
             seo_description,
+            is_headline,
         }
     }
 }

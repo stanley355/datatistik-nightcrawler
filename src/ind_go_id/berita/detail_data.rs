@@ -20,7 +20,13 @@ pub(crate) struct DetailData {
 }
 
 impl DetailData {
-    pub fn to_news(self, url: &str, code: &str, category: &WebsiteCategory) -> NewNews {
+    pub fn to_news(
+        self,
+        url: &str,
+        code: &str,
+        category: &WebsiteCategory,
+        is_headline: bool,
+    ) -> NewNews {
         let created_at = NaiveDateTime::parse_from_str(&self.created_date, "%Y-%m-%dT%H:%M:%SZ")
             .expect("Fail to parse created_date");
         let updated_at = NaiveDateTime::parse_from_str(&self.last_edit, "%Y-%m-%dT%H:%M:%SZ")
@@ -49,6 +55,7 @@ impl DetailData {
             &self.content_permalink,
             Some(self.post_title.clone()),
             Some(self.post_resume.clone()),
+            is_headline,
         )
     }
 }

@@ -18,7 +18,7 @@ impl IndGoId {
                 for detail in details {
                     match News::create_or_update(
                         connection,
-                        &detail.to_news(url, website_code, category),
+                        &detail.to_news(url, website_code, category, true),
                     ) {
                         Ok(news) => println!("Saved news: {}", &news.title),
                         Err(err) => eprintln!("Error: {}", err),
@@ -32,7 +32,7 @@ impl IndGoId {
                 for detail in details {
                     match News::create_or_update(
                         connection,
-                        &detail.to_news(url, website_code, category),
+                        &detail.to_news(url, website_code, category, false),
                     ) {
                         Ok(news) => println!("Saved news: {}", &news.title),
                         Err(err) => eprintln!("Error: {}", err),

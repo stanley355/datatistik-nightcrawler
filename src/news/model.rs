@@ -24,6 +24,7 @@ pub struct News {
     content: String,
     seo_title: Option<String>,
     seo_description: Option<String>,
+    is_headline: bool,
 }
 
 impl News {
