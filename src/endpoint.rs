@@ -22,6 +22,7 @@ impl Endpoint {
         match reqwest::get(&self.url).await {
             Ok(response) => {
                 println!("Transforming {}", self.url);
+
                 match response.json().await {
                     Ok(data) => Ok(data),
                     Err(err) => Err(err),

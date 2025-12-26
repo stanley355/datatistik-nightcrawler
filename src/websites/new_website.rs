@@ -1,5 +1,5 @@
 use crate::{
-    envs::{IDX_API_URL, IND_GO_ID_API_URL},
+    envs::{IND_GO_ID_API_URL, KEMENKEU_API_URL},
     schema::websites,
     websites::website_category::WebsiteCategory,
 };
@@ -45,14 +45,14 @@ impl NewWebsite {
             "https://indonesia.go.id".to_string(),
         ));
 
-        let expectation = format!("{} must be set", IDX_API_URL);
-        let indo_url = std::env::var(IDX_API_URL).expect(&expectation);
+        let expectation = format!("{} must be set", KEMENKEU_API_URL);
+        let indo_url = std::env::var(KEMENKEU_API_URL).expect(&expectation);
         seeds.push(Self::new(
-            "IDX".to_string(),
-            WebsiteCategory::StockExchange,
+            "KEMENKEU".to_string(),
+            WebsiteCategory::Economy,
             indo_url,
-            "INDONESIA STOCK EXCHANGE".to_string(),
-            "https://idx.co.id".to_string(),
+            "KEMENTERIAN KEUANGAN".to_string(),
+            "https://kemenkeu.go.id".to_string(),
         ));
         seeds
     }

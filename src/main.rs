@@ -2,7 +2,6 @@ mod crawler;
 mod db;
 mod endpoint;
 mod envs;
-mod idx;
 mod ind_go_id;
 mod news;
 mod schema;
