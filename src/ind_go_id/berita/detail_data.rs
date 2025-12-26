@@ -10,6 +10,8 @@ pub struct ContentMedia {
 #[derive(Debug, Deserialize)]
 pub(crate) struct DetailData {
     post_title: String,
+    post_resume: String,
+    content_permalink: String,
     post_content: String,
     created_date: String,
     last_edit: String,
@@ -44,6 +46,9 @@ impl DetailData {
             image_url,
             &self.post_title,
             &self.post_content,
+            &self.content_permalink,
+            Some(self.post_title.clone()),
+            Some(self.post_resume.clone()),
         )
     }
 }

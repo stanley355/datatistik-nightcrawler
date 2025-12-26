@@ -1,6 +1,6 @@
 use diesel::{
-    BoolExpressionMethods, ExpressionMethods, PgConnection, QueryDsl, QueryResult, Queryable,
-    RunQueryDsl, Selectable, SelectableHelper,
+    ExpressionMethods, PgConnection, QueryDsl, QueryResult, Queryable, RunQueryDsl, Selectable,
+    SelectableHelper,
 };
 
 use crate::news::NewNews;
@@ -17,24 +17,19 @@ pub struct News {
     category: WebsiteCategory,
     created_at: chrono::NaiveDateTime,
     updated_at: chrono::NaiveDateTime,
-    published_at: Option<chrono::NaiveDateTime>,
+    published_at: chrono::NaiveDateTime,
+    pub slug: String,
     image_url: Option<String>,
     pub title: String,
     content: String,
+    seo_title: Option<String>,
+    seo_description: Option<String>,
 }
 
 impl News {
-    pub fn find(
-        connection: &mut PgConnection,
-        website_code: &str,
-        title: &str,
-    ) -> QueryResult<News> {
+    pub fn find(connection: &mut PgConnection, slug: &str) -> QueryResult<News> {
         schema::news::table
-            .filter(
-                schema::news::dsl::website_code
-                    .eq(website_code)
-                    .and(schema::news::dsl::title.eq(title)),
-            )
+            .filter(schema::news::dsl::slug.eq(slug))
             .get_result(connection)
     }
 
@@ -60,7 +55,7 @@ impl News {
         connection: &mut PgConnection,
         new_news: &NewNews,
     ) -> QueryResult<News> {
-        match Self::find(connection, &new_news.website_code, &new_news.title) {
+        match Self::find(connection, &new_news.slug) {
             Ok(old_news) => Self::update(connection, &old_news.id, new_news),
             Err(_) => Self::create(connection, new_news),
         }

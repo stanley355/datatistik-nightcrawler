@@ -1,17 +1,23 @@
-use crate::{schema::news, websites::WebsiteCategory};
+use crate::{
+    schema::news::{self},
+    websites::WebsiteCategory,
+};
 use diesel::{Insertable, prelude::AsChangeset};
 
 #[derive(Insertable, AsChangeset)]
 #[diesel(table_name = news)]
 pub struct NewNews {
-    pub website_code: String,
+    website_code: String,
     category: WebsiteCategory,
     created_at: Option<chrono::NaiveDateTime>,
     updated_at: Option<chrono::NaiveDateTime>,
     published_at: Option<chrono::NaiveDateTime>,
+    pub slug: String,
     image_url: Option<String>,
-    pub title: String,
+    title: String,
     content: String,
+    seo_title: Option<String>,
+    seo_description: Option<String>,
 }
 
 impl NewNews {
@@ -24,6 +30,9 @@ impl NewNews {
         image_url: Option<String>,
         title: &str,
         content: &str,
+        slug: &str,
+        seo_title: Option<String>,
+        seo_description: Option<String>,
     ) -> Self {
         Self {
             website_code: website_code.to_string(),
@@ -34,6 +43,9 @@ impl NewNews {
             image_url,
             title: title.to_string(),
             content: content.to_string(),
+            slug: slug.to_string(),
+            seo_title,
+            seo_description,
         }
     }
 }
