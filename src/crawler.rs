@@ -1,6 +1,6 @@
 use diesel::{PgConnection, QueryResult};
 
-use crate::{ind_go_id::IndGoId, websites::Website};
+use crate::{ind_go_id::IndGoId, kemenkeu::Kemenkeu, websites::Website};
 
 pub struct Crawler;
 
@@ -11,8 +11,11 @@ impl Crawler {
         if let Ok(sites) = websites {
             for site in sites {
                 match site.code.as_str() {
-                    "IND_GO_ID" => {
-                        IndGoId::crawl(connection, &site.code, &site.url, &site.category).await
+                    // "IND_GO_ID" => {
+                    //     IndGoId::crawl(connection, &site.code, &site.url, &site.category).await
+                    // }
+                    "KEMENKEU" => {
+                        Kemenkeu::crawl(connection, &site.code, &site.url, &site.category).await
                     }
                     _ => println!("Unsupported website code: {}", site.code),
                 }

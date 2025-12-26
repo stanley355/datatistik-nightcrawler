@@ -3,6 +3,7 @@ mod db;
 mod endpoint;
 mod envs;
 mod ind_go_id;
+mod kemenkeu;
 mod news;
 mod schema;
 mod websites;
