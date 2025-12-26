@@ -1,6 +1,6 @@
 mod all_data;
 mod detail_data;
-mod get_main_headline;
+mod get_all_headline_public;
 
 pub use all_data::AllData;
-pub use get_main_headline::GetMainHeadline;
+pub use get_all_headline_public::GetAllHeadlinePublic;
