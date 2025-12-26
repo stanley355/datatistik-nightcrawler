@@ -1,8 +1,8 @@
 use diesel::PgConnection;
 
-use crate::{ind_go_id::berita::GetAllHeadlinePublic, news::News, websites::WebsiteCategory};
+use crate::{news::News, websites::WebsiteCategory};
 
-use super::berita::GetMainHeadline;
+use super::berita::{AllData, GetMainHeadline};
 
 pub struct IndGoId;
 
@@ -14,10 +14,10 @@ impl IndGoId {
         category: &WebsiteCategory,
     ) {
         match GetMainHeadline::crawl(url).await {
-            Ok(headline_detail) => {
+            Ok(detail) => {
                 match News::create_or_update(
                     connection,
-                    &headline_detail.to_news(url, website_code, category),
+                    &detail.to_news(url, website_code, category),
                 ) {
                     Ok(news) => println!("Saved news: {}", &news.title),
                     Err(err) => eprintln!("Error: {}", err),
@@ -25,17 +25,18 @@ impl IndGoId {
             }
             Err(err) => eprintln!("Error: {}", err),
         }
-
-        match GetAllHeadlinePublic::crawl(url, website_code, category).await {
-            Ok(details) => details
-                .into_iter()
-                .map(
-                    |new_news| match News::create_or_update(connection, &new_news) {
+        match AllData::crawl(url).await {
+            Ok(details) => {
+                for detail in details {
+                    match News::create_or_update(
+                        connection,
+                        &detail.to_news(url, website_code, category),
+                    ) {
                         Ok(news) => println!("Saved news: {}", &news.title),
                         Err(err) => eprintln!("Error: {}", err),
-                    },
-                )
-                .collect(),
+                    }
+                }
+            }
             Err(err) => eprintln!("Error: {}", err),
         }
     }
