@@ -4,6 +4,7 @@ mod endpoint;
 mod envs;
 mod ind_go_id;
 mod kemenkeu;
+mod kemenpar;
 mod news;
 mod schema;
 mod websites;

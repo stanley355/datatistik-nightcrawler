@@ -14,7 +14,7 @@ pub struct NewNews {
     published_at: Option<chrono::NaiveDateTime>,
     pub slug: String,
     image_url: Option<String>,
-    title: String,
+    pub title: String,
     content: String,
     seo_title: Option<String>,
     seo_description: Option<String>,

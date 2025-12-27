@@ -12,6 +12,7 @@ pub enum WebsiteCategory {
     Government,
     Economy,
     Statistics,
+    Tourism,
 }
 
 impl ToSql<sql_types::WebsiteCategory, Pg> for WebsiteCategory {
@@ -20,6 +21,7 @@ impl ToSql<sql_types::WebsiteCategory, Pg> for WebsiteCategory {
             WebsiteCategory::Government => out.write_all(b"GOVERNMENT")?,
             WebsiteCategory::Economy => out.write_all(b"ECONOMY")?,
             WebsiteCategory::Statistics => out.write_all(b"STATISTICS")?,
+            WebsiteCategory::Tourism => out.write_all(b"TOURISM")?,
         }
         Ok(IsNull::No)
     }
@@ -30,7 +32,8 @@ impl FromSql<sql_types::WebsiteCategory, Pg> for WebsiteCategory {
         match bytes.as_bytes() {
             b"GOVERNMENT" => Ok(WebsiteCategory::Government),
             b"ECONOMY" => Ok(WebsiteCategory::Economy),
-            b"STATISTIC" => Ok(WebsiteCategory::Statistics),
+            b"STATISTICS" => Ok(WebsiteCategory::Statistics),
+            b"TOURISM" => Ok(WebsiteCategory::Tourism),
             _ => Err("Unrecognized enum variant".into()),
         }
     }
