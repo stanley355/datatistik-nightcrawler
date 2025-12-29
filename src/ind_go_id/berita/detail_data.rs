@@ -1,5 +1,5 @@
 use crate::{news::NewNews, websites::WebsiteCategory};
-use chrono::NaiveDateTime;
+use chrono::{DateTime, NaiveDateTime};
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]
@@ -10,11 +10,11 @@ pub struct ContentMedia {
 #[derive(Debug, Deserialize)]
 pub(crate) struct DetailData {
     post_title: String,
-    post_resume: String,
+    post_resume: Option<String>,
     content_permalink: String,
     post_content: String,
     created_date: String,
-    last_edit: String,
+    last_edit: Option<String>,
     published_date: String,
     content_media: Vec<ContentMedia>,
 }
@@ -27,13 +27,18 @@ impl DetailData {
         category: &WebsiteCategory,
         is_headline: bool,
     ) -> NewNews {
-        let created_at = NaiveDateTime::parse_from_str(&self.created_date, "%Y-%m-%dT%H:%M:%SZ")
-            .expect("Fail to parse created_date");
-        let updated_at = NaiveDateTime::parse_from_str(&self.last_edit, "%Y-%m-%dT%H:%M:%SZ")
-            .expect("Fail to parse last_edit");
-        let published_at =
-            NaiveDateTime::parse_from_str(&self.published_date, "%Y-%m-%dT%H:%M:%SZ")
-                .expect("Fail to parse published_date");
+        let created_at = DateTime::parse_from_rfc3339(&self.created_date)
+            .expect("Failed to parse date string")
+            .naive_local();
+        let format = "%Y-%m-%dT%H:%M:%S%z";
+        let updated_at = match self.last_edit {
+            Some(last_edit) => {
+                NaiveDateTime::parse_from_str(&last_edit, format).expect("Fail to parse last_edit")
+            }
+            None => created_at,
+        };
+        let published_at = NaiveDateTime::parse_from_str(&self.published_date, format)
+            .expect("Fail to parse published_date");
 
         let mut image_url = None;
         if self.content_media.len() > 0 {
@@ -42,6 +47,11 @@ impl DetailData {
                 image_url = Some(format!("{}{}", url, &path));
             }
         }
+
+        let seo_desc = match self.post_resume {
+            Some(resume) => resume,
+            None => self.post_title.clone(),
+        };
 
         NewNews::new(
             code,
@@ -54,7 +64,7 @@ impl DetailData {
             &self.post_content,
             &self.content_permalink,
             Some(self.post_title.clone()),
-            Some(self.post_resume.clone()),
+            Some(seo_desc),
             is_headline,
         )
     }

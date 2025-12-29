@@ -1,5 +1,7 @@
 use crate::{
-    envs::{IND_GO_ID_API_URL, KEMENKEU_API_URL, KEMENPAR_API_URL, SATUDATA_JKT_API_URL},
+    envs::{
+        BPS_API_URL, IND_GO_ID_API_URL, KEMENKEU_API_URL, KEMENPAR_API_URL, SATUDATA_JKT_API_URL,
+    },
     schema::websites,
     websites::website_category::WebsiteCategory,
 };
@@ -73,6 +75,16 @@ impl NewWebsite {
             satudata_jkt_url,
             "SATUDATA JAKARTA".to_string(),
             "https://satudata.jakarta.go.id".to_string(),
+        ));
+
+        expectation = format!("{} must be set", BPS_API_URL);
+        let bps_api_url = std::env::var(BPS_API_URL).expect(&expectation);
+        seeds.push(Self::new(
+            "BPS".to_string(),
+            WebsiteCategory::Statistics,
+            bps_api_url,
+            "BADAN PUSAT STATISTIK".to_string(),
+            "https://bps.go.id".to_string(),
         ));
         seeds
     }

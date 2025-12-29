@@ -1,8 +1,8 @@
 use diesel::{PgConnection, QueryResult};
 
 use crate::{
-    ind_go_id::IndGoId, kemenkeu::Kemenkeu, kemenpar::Kemenpar, satudata_jkt::SatudataJkt,
-    websites::Website,
+    bps::Bps, ind_go_id::IndGoId, kemenkeu::Kemenkeu, kemenpar::Kemenpar,
+    satudata_jkt::SatudataJkt, websites::Website,
 };
 
 pub struct Crawler;
@@ -25,6 +25,9 @@ impl Crawler {
                     }
                     "SATUDATA_JKT" => {
                         SatudataJkt::crawl(connection, &site.code, &site.url, &site.category).await
+                    }
+                    "BPS" => {
+                        Bps::<()>::crawl(connection, &site.code, &site.url, &site.category).await
                     }
                     _ => println!("Unsupported website code: {}", site.code),
                 }
