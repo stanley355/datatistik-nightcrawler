@@ -6,6 +6,7 @@ mod ind_go_id;
 mod kemenkeu;
 mod kemenpar;
 mod news;
+mod satudata_jkt;
 mod schema;
 mod websites;
 
