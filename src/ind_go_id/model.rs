@@ -13,12 +13,12 @@ impl IndGoId {
         url: &str,
         category: &WebsiteCategory,
     ) {
-        match GetAllHeadlinePublic::crawl(url).await {
+        match AllData::crawl(url).await {
             Ok(details) => {
                 for detail in details {
                     match News::create_or_update(
                         connection,
-                        &detail.to_news(url, website_code, category, true),
+                        &detail.to_news(url, website_code, category, false),
                     ) {
                         Ok(news) => println!("Saved news: {}", &news.title),
                         Err(err) => eprintln!("Error: {}", err),
@@ -27,12 +27,12 @@ impl IndGoId {
             }
             Err(err) => eprintln!("Error: {}", err),
         }
-        match AllData::crawl(url).await {
+        match GetAllHeadlinePublic::crawl(url).await {
             Ok(details) => {
                 for detail in details {
                     match News::create_or_update(
                         connection,
-                        &detail.to_news(url, website_code, category, false),
+                        &detail.to_news(url, website_code, category, true),
                     ) {
                         Ok(news) => println!("Saved news: {}", &news.title),
                         Err(err) => eprintln!("Error: {}", err),
